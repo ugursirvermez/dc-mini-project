@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Citizenship: Phishing Practice — Privacy & Policies</title>
+<style>
+  :root{
+    --paper:#e7ecf2; --paper-2:#dbe2ea; --ink:#14263b; --ink-soft:#3d5169; --muted:#6b7d92;
+    --line:#a9b8c8; --blue:#1f5fbf; --amber:#c07d16; --grid:rgba(31,95,191,.12); --card:#eef2f7;
+    --shadow:0 1px 0 rgba(20,38,59,.06), 0 8px 30px rgba(20,38,59,.08);
+    --mono:ui-monospace,"SF Mono","Cascadia Code","Consolas",monospace;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --serif:Georgia,"Iowan Old Style","Times New Roman",serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#0c1826; --paper-2:#12253a; --ink:#dce8f4; --ink-soft:#a7bbd0; --muted:#7690ab;
+      --line:#2c4a68; --blue:#5b9bf0; --amber:#e0a43b; --grid:rgba(91,155,240,.14); --card:#10202f;
+      --shadow:0 1px 0 rgba(0,0,0,.3), 0 10px 34px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans);
+    background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+    background-size:26px 26px}
+  .topbar{
+    height:56px;display:flex;align-items:center;gap:16px;padding:0 18px;
+    background:var(--card);border-bottom:1.5px solid var(--ink);position:sticky;top:0;z-index:5;
+  }
+  .brand{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:.74rem;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--ink);text-decoration:none;white-space:nowrap}
+  .brand:hover{color:var(--blue)}
+  .badge{width:24px;height:29px;background:var(--blue);flex:none;
+    clip-path:polygon(8% 0,92% 0,100% 12%,100% 55%,50% 100%,0 55%,0 12%);
+    display:flex;align-items:center;justify-content:center}
+  .badge b{font-size:9px;color:var(--card);background:var(--ink);width:19px;height:24px;
+    clip-path:polygon(8% 0,92% 0,100% 12%,100% 55%,50% 100%,0 55%,0 12%);
+    display:flex;align-items:center;justify-content:center}
+  .seg{margin-left:auto;display:inline-flex;border:1.5px solid var(--ink);background:var(--paper-2)}
+  .seg button{
+    appearance:none;border:0;border-right:1px solid var(--line);cursor:pointer;
+    font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--muted);background:transparent;padding:9px 18px;transition:.15s;
+  }
+  .seg button:last-child{border-right:0}
+  .seg button.active{background:var(--blue);color:var(--card)}
+  .seg button:not(.active):hover{color:var(--ink);background:var(--card)}
+  #frame{width:100%;height:calc(100vh - 56px);border:0;display:block;background:var(--paper)}
+  @media (max-width:520px){ .brand span:last-child{display:none} .seg button{padding:9px 13px} }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <a class="brand" href="./" style="color:inherit;text-decoration:none"><span class="badge"><b>DC</b></span><span>← Digital Citizenship</span></a>
+    <div class="seg" role="tablist">
+      <button id="btn-privacy"  role="tab" onclick="showView('privacy')">Privacy</button>
+      <button id="btn-policies" role="tab" onclick="showView('policies')">Policies</button>
+    </div>
+  </div>
+  <iframe id="frame" title="content"></iframe>
+
+  <!-- ============ PRIVACY DOCUMENT ============ -->
+  <script type="text/html" id="doc-privacy">
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Privacy Policy</title>
+<style>
+  :root{
+    --paper:#e7ecf2; --paper-2:#dbe2ea; --ink:#14263b; --ink-soft:#3d5169; --muted:#6b7d92;
+    --line:#a9b8c8; --blue:#1f5fbf; --amber:#c07d16; --grid:rgba(31,95,191,.12); --card:#eef2f7;
+    --shadow:0 1px 0 rgba(20,38,59,.06), 0 8px 30px rgba(20,38,59,.08);
+    --mono:ui-monospace,"SF Mono","Cascadia Code","Consolas",monospace;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --serif:Georgia,"Iowan Old Style","Times New Roman",serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#0c1826; --paper-2:#12253a; --ink:#dce8f4; --ink-soft:#a7bbd0; --muted:#7690ab;
+      --line:#2c4a68; --blue:#5b9bf0; --amber:#e0a43b; --grid:rgba(91,155,240,.14); --card:#10202f;
+      --shadow:0 1px 0 rgba(0,0,0,.3), 0 10px 34px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.6;
+    background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+    background-size:26px 26px}
+  .wrap{max-width:820px;margin:0 auto;padding:0 24px 80px}
+  header{padding:clamp(20px,4vw,44px) 24px 0}
+  .header-inner{max-width:820px;margin:0 auto;border:1.5px solid var(--ink);background:var(--card);
+    box-shadow:var(--shadow);padding:clamp(20px,3vw,30px);display:flex;gap:18px;align-items:center}
+  .badge{width:52px;height:62px;flex:0 0 auto;background:var(--blue);
+    clip-path:polygon(8% 0,92% 0,100% 12%,100% 55%,50% 100%,0 55%,0 12%);
+    display:flex;align-items:center;justify-content:center}
+  .badge span{font-weight:800;color:var(--card);font-size:17px;background:var(--ink);width:42px;height:52px;
+    clip-path:polygon(8% 0,92% 0,100% 12%,100% 55%,50% 100%,0 55%,0 12%);
+    display:flex;align-items:center;justify-content:center}
+  h1{font-size:clamp(1.5rem,3.2vw,2rem);margin:0;line-height:1.1;letter-spacing:-.02em;font-weight:800}
+  h1 .sub{display:block;font-family:var(--mono);color:var(--blue);font-size:.72rem;font-weight:400;
+    letter-spacing:.18em;text-transform:uppercase;margin-top:8px}
+  .updated{font-family:var(--mono);color:var(--muted);font-size:.68rem;letter-spacing:.12em;
+    text-transform:uppercase;margin:28px 0 18px}
+  h2{color:var(--blue);font-size:1.05rem;margin:30px 0 6px;letter-spacing:-.01em;font-weight:750}
+  p{margin:0 0 .7em;color:var(--ink-soft);max-width:66ch}
+  a{color:var(--blue)} strong{color:var(--ink)}
+  em{color:var(--ink);font-style:normal;font-family:var(--mono);font-size:.9em;
+    background:var(--paper-2);border:1px solid var(--line);padding:1px 5px}
+  .meta{font-family:var(--mono);color:var(--muted);font-size:.68rem;margin-top:8px}
+  footer{font-family:var(--mono);color:var(--muted);font-size:.7rem;
+    border-top:1px solid var(--line);margin-top:48px;padding-top:18px;line-height:1.7}
+</style></head><body>
+<header><div class="header-inner">
+  <div class="badge"><span>DC</span></div>
+  <div><h1>Privacy Policy<span class="sub">Digital Citizenship: Phishing Practice</span></h1>
+  <div class="meta">Uğur Sırvermez — Bursa Uludağ University · ugursirvermez@hotmail.com</div></div>
+</div></header>
+<div class="wrap">
+  <p class="updated">Last updated: 11 July 2026</p>
+  <p>Digital Citizenship: Phishing Practice (“the app”) is a free educational mixed-reality experience for Meta Quest. This policy explains what the app does and does not collect.</p>
+  <h2>Data the app collects by default</h2>
+  <p><strong>None that leaves your device.</strong> The app runs its scenario entirely on the headset. Hand-tracking, controller, and (if you enable it) gaze and microphone data are processed locally in real time to let you interact with the scene and are not stored or transmitted.</p>
+  <h2>Identity</h2>
+  <p>The app assigns a random, non-identifying display name (for example, <em>Learner-4821</em>). You are never asked for your real name, email, or any account identifier. You may change the display name in-app.</p>
+  <h2>Optional learning telemetry (xAPI)</h2>
+  <p>If an instructor enables the optional learning-analytics feature, the app sends anonymous learning events (such as “chose a decision branch” or “submitted a reflection”) to a Learning Record Store (LRS) operated by the instructor or institution. These events contain only the random <em>Learner-XXXX</em> id and the action taken — no personal data. If this feature is disabled, no data is sent anywhere.</p>
+  <h2>Consent</h2>
+  <p>Before the scenario begins, the app shows a consent screen listing voice, gaze, and hand data, each with an independent toggle. You control what is used.</p>
+  <h2>Children</h2>
+  <p>The app contains no violence, purchases, advertising, or open user-to-user communication. It is suitable for general audiences. It does not knowingly collect personal information from anyone.</p>
+  <h2>Third parties</h2>
+  <p>The app does not sell or share data with advertisers. Platform-level data handled by Meta Quest is governed by Meta’s own privacy policy.</p>
+  <h2>Changes</h2>
+  <p>Updates to this policy will be posted at this URL with a revised date.</p>
+  <h2>Contact</h2>
+  <p>Questions: <a href="mailto:ugursirvermez@hotmail.com">ugursirvermez@hotmail.com</a></p>
+  <footer>© 2026 Uğur Sırvermez · Bursa Uludağ University. Digital Citizenship: Phishing Practice.</footer>
+</div></body></html>
+  </script>
+
+  <!-- ============ POLICIES / DESIGN DOSSIER DOCUMENT ============ -->
+  <script type="text/html" id="doc-policies">
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Design dossier: four mixed-reality digital-citizenship scenarios with map plans, three-decision narratives, and an embodied reflection mechanic.">
+<title>DC in Mixed Reality — Scenario Design Dossier</title>
+<style>
+  :root {
+    --paper: #e7ecf2; --paper-2: #dbe2ea; --ink: #14263b; --ink-soft: #3d5169; --muted: #6b7d92;
+    --line: #a9b8c8; --blue: #1f5fbf; --amber: #c07d16; --grid: rgba(31,95,191,.12);
+    --danger: #c0433f; --caution: #b5791b; --safe: #2f8a5b; --card: #eef2f7;
+    --shadow: 0 1px 0 rgba(20,38,59,.06), 0 8px 30px rgba(20,38,59,.08);
+    --mono: ui-monospace, "SF Mono", "Cascadia Code", "Consolas", monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #0c1826; --paper-2: #12253a; --ink: #dce8f4; --ink-soft: #a7bbd0; --muted: #7690ab;
+      --line: #2c4a68; --blue: #5b9bf0; --amber: #e0a43b; --grid: rgba(91,155,240,.14);
+      --danger: #e0716d; --caution: #e0a43b; --safe: #4fbc86; --card: #10202f;
+      --shadow: 0 1px 0 rgba(0,0,0,.3), 0 10px 34px rgba(0,0,0,.45);
+    }
+  }
+  :root[data-theme="light"] {
+    --paper: #e7ecf2; --paper-2: #dbe2ea; --ink: #14263b; --ink-soft: #3d5169; --muted: #6b7d92;
+    --line: #a9b8c8; --blue: #1f5fbf; --amber: #c07d16; --grid: rgba(31,95,191,.12);
+    --danger: #c0433f; --caution: #b5791b; --safe: #2f8a5b; --card: #eef2f7;
+    --shadow: 0 1px 0 rgba(20,38,59,.06), 0 8px 30px rgba(20,38,59,.08);
+  }
+  :root[data-theme="dark"] {
+    --paper: #0c1826; --paper-2: #12253a; --ink: #dce8f4; --ink-soft: #a7bbd0; --muted: #7690ab;
+    --line: #2c4a68; --blue: #5b9bf0; --amber: #e0a43b; --grid: rgba(91,155,240,.14);
+    --danger: #e0716d; --caution: #e0a43b; --safe: #4fbc86; --card: #10202f;
+    --shadow: 0 1px 0 rgba(0,0,0,.3), 0 10px 34px rgba(0,0,0,.45);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font-family: var(--sans); line-height: 1.5;
+    background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 26px 26px;
+  }
+  .wrap { max-width: 1140px; margin: 0 auto; padding: clamp(20px,4vw,56px) clamp(16px,4vw,40px) 80px; }
+  .eyebrow { font-family: var(--mono); font-size: .72rem; letter-spacing: .22em; text-transform: uppercase; color: var(--blue); }
+  h1 { font-size: clamp(1.9rem,4.6vw,3.1rem); line-height: 1.03; letter-spacing: -.02em; margin: .3em 0 .1em; text-wrap: balance; font-weight: 800; }
+  h2 { font-size: clamp(1.25rem,2.5vw,1.6rem); letter-spacing: -.01em; margin: 0; font-weight: 750; }
+  p { margin: 0 0 .7em; }
+  .titleblock { border: 1.5px solid var(--ink); background: var(--card); box-shadow: var(--shadow); overflow: hidden; }
+  .titleblock .top { padding: clamp(20px,3vw,34px); }
+  .titleblock .strip { display: grid; grid-template-columns: repeat(4,1fr); border-top: 1.5px solid var(--ink); }
+  .titleblock .cell { padding: 12px 16px; border-right: 1px solid var(--line); }
+  .titleblock .cell:last-child { border-right: none; }
+  .cell .k { font-family: var(--mono); font-size: .62rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  .cell .v { font-family: var(--mono); font-size: .9rem; margin-top: 3px; }
+  .lede { max-width: 66ch; color: var(--ink-soft); font-family: var(--serif); font-size: 1.05rem; }
+  .lede cite { font-style: normal; color: var(--ink); }
+  .cast { display: grid; grid-template-columns: repeat(auto-fit,minmax(150px,1fr)); gap: 12px; margin-top: 14px; }
+  .actor { border: 1px solid var(--line); background: var(--card); padding: 12px 14px; display: flex; gap: 12px; align-items: center; }
+  .chip { width: 30px; height: 30px; border-radius: 50%; flex: none; border: 2px solid var(--ink); }
+  .actor .n { font-weight: 700; font-size: .95rem; } .actor .r { font-family: var(--mono); font-size: .66rem; color: var(--muted); }
+  .flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; margin-top: 10px; }
+  .step { border: 1px solid var(--line); background: var(--card); padding: 10px 14px; font-family: var(--mono); font-size: .78rem; flex: 1 1 auto; text-align: center; }
+  .step.hl { border-color: var(--blue); color: var(--blue); border-width: 1.5px; }
+  .arrow { align-self: center; color: var(--muted); font-family: var(--mono); }
+  .callout { border: 1.5px solid var(--blue); background: var(--card); box-shadow: var(--shadow); padding: clamp(16px,2.4vw,24px); margin-top: 30px; }
+  .callout h3 { margin: .2em 0 .4em; font-size: 1.05rem; }
+  .refsteps { display: grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap: 14px; margin-top: 10px; }
+  .refstep { border: 1px solid var(--line); background: var(--paper-2); padding: 12px 14px; }
+  .refstep .t { font-family: var(--mono); font-size: .66rem; letter-spacing: .12em; text-transform: uppercase; color: var(--blue); }
+  section.sheet { margin-top: 40px; border: 1.5px solid var(--ink); background: var(--card); box-shadow: var(--shadow); }
+  .sheet-hd { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 16px clamp(16px,3vw,28px); border-bottom: 1.5px solid var(--ink); flex-wrap: wrap; }
+  .sheet-hd .no { font-family: var(--mono); font-size: .8rem; color: var(--blue); letter-spacing: .1em; }
+  .sheet-hd .dc { font-family: var(--mono); font-size: .68rem; color: var(--muted); }
+  .sheet-body { display: grid; grid-template-columns: 480px 1fr; }
+  @media (max-width: 900px) { .sheet-body { grid-template-columns: 1fr; } }
+  .plan { padding: 20px; border-right: 1px solid var(--line);
+    background: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 20px 20px; }
+  @media (max-width: 900px) { .plan { border-right: none; border-bottom: 1px solid var(--line); } }
+  .plan svg { width: 100%; height: auto; display: block; }
+  .legend { display: flex; flex-wrap: wrap; gap: 10px 16px; margin-top: 12px; font-family: var(--mono); font-size: .66rem; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; border: 1.5px solid var(--ink); }
+  .story { padding: clamp(16px,2.4vw,26px); }
+  .obj { font-family: var(--mono); font-size: .74rem; color: var(--ink-soft); border-left: 3px solid var(--amber); padding: 6px 0 6px 12px; margin: 0 0 14px; }
+  .beat { display: grid; grid-template-columns: 30px 1fr; gap: 12px; margin-bottom: 13px; }
+  .beat .bn { font-family: var(--mono); font-size: .72rem; color: var(--blue); padding-top: 3px; }
+  .beat .bt { font-family: var(--serif); }
+  .say { border-left: 2px solid var(--blue); padding: 2px 0 2px 12px; margin: 4px 0; font-family: var(--serif); font-style: italic; }
+  .dlabel { font-family: var(--mono); font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
+  .choices { display: grid; gap: 6px; margin: 4px 0 2px; }
+  .opt { font-family: var(--mono); font-size: .8rem; padding: 7px 12px; border: 1px solid var(--line); border-left-width: 4px; background: var(--paper-2); }
+  .opt.d { border-left-color: var(--danger); } .opt.c { border-left-color: var(--caution); } .opt.s { border-left-color: var(--safe); }
+  .out { font-size: .88rem; color: var(--ink-soft); margin-top: 6px; }
+  .out b.d { color: var(--danger); } .out b.c { color: var(--caution); } .out b.s { color: var(--safe); }
+  .meta-row { display: grid; grid-template-columns: repeat(auto-fit,minmax(180px,1fr)); border-top: 1px solid var(--line); }
+  .meta-row .m { padding: 12px 16px; border-right: 1px solid var(--line); }
+  .meta-row .m:last-child { border-right: none; }
+  .meta-row .mk { font-family: var(--mono); font-size: .6rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .meta-row .mv { font-size: .85rem; margin-top: 4px; }
+  .tag { font-family: var(--mono); font-size: .64rem; background: var(--paper-2); border: 1px solid var(--line); padding: 2px 7px; margin: 2px 3px 0 0; display: inline-block; }
+  footer { margin-top: 46px; font-family: var(--mono); font-size: .7rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 16px; line-height: 1.7; }
+  a { color: var(--blue); }
+  .m-wall { fill: none; stroke: var(--ink); stroke-width: 2.4; }
+  .m-thin { fill: none; stroke: var(--line); stroke-width: 1.1; }
+  .m-furn { fill: var(--paper-2); stroke: var(--line); stroke-width: 1; }
+  .m-soft { fill: var(--grid); stroke: var(--line); stroke-width: 1; }
+  .m-lbl { font-family: var(--mono); font-size: 10px; fill: var(--muted); letter-spacing: .03em; }
+  .m-lbl.b { fill: var(--ink); }
+  .m-path { fill: none; stroke: var(--blue); stroke-width: 1.4; stroke-dasharray: 4 4; }
+</style>
+<div class="wrap">
+  <div class="titleblock">
+    <div class="top">
+      <div class="eyebrow">Scenario Design Dossier · Rev. D</div>
+      <h1>Digital Citizenship in Mixed Reality</h1>
+      <p class="lede">A four-scenario training set for Meta Quest 3, instantiating the Morrison–Ross–Kemp instructional-design protocol developed in the accompanying chapter. Each scenario enacts one primary digital-citizenship sub-dimension as a gamified mechanic (<cite>Table&nbsp;2</cite>), is scaffolded by the Cognitive-Affective Model of Immersive Learning (<cite>Makransky &amp; Petersen, 2021</cite>), and is bounded by four structural pillars of safe social interaction: safety, identity, consent, and reporting (<cite>§4.5</cite>). Every scenario resolves in three decision points and a non-textual, embodied reflection. <strong>Nothing interactive floats in the room:</strong> the peer walks over, holds out their phone, and the learner takes it — every question, option, red flag and lesson lives on the screen in their hand and is answered by touching it (poke on Quest; <span style="font-family:var(--mono)">F</span> raises the screen and the mouse taps it in the WebGL preview).</p>
+    </div>
+    <div class="strip">
+      <div class="cell"><div class="k">Scenarios</div><div class="v">4 + shared frame</div></div>
+      <div class="cell"><div class="k">Decisions</div><div class="v">3 per scenario</div></div>
+      <div class="cell"><div class="k">Languages</div><div class="v">EN · TR</div></div>
+      <div class="cell"><div class="k">Telemetry</div><div class="v">xAPI · cmi5</div></div>
+    </div>
+  </div>
+
+  <div style="margin-top:34px">
+    <div class="eyebrow">Cast — Mixamo characters (humanoid rig · idle / walk / signature gesture)</div>
+    <div class="cast">
+      <div class="actor"><span class="chip" style="background:#5b8def"></span><div><div class="n">Alex</div><div class="r">peer · initiator of risk</div></div></div>
+      <div class="actor"><span class="chip" style="background:#3fb6a8"></span><div><div class="n">Mia</div><div class="r">friend who was caught out</div></div></div>
+      <div class="actor"><span class="chip" style="background:#b07ce0"></span><div><div class="n">Robin</div><div class="r">target of harassment</div></div></div>
+      <div class="actor"><span class="chip" style="background:#d9534f"></span><div><div class="n">Dax</div><div class="r">aggressor / bystander test</div></div></div>
+    </div>
+  </div>
+
+  <div style="margin-top:30px">
+    <div class="eyebrow">Shared frame — five stations (§4.2 content sequencing)</div>
+    <div class="flow">
+      <div class="step">Onboarding<br><small>language · consent</small></div><span class="arrow">→</span>
+      <div class="step">Identity<br><small>avatar · display name</small></div><span class="arrow">→</span>
+      <div class="step">Quest Hub<br><small>selection · badges</small></div><span class="arrow">→</span>
+      <div class="step hl">Scenario<br><small>S1–S4 · 3 decisions</small></div><span class="arrow">→</span>
+      <div class="step">Reflection<br><small>embodied · badge</small></div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <div class="eyebrow">Reflection redesign — embodied, non-textual</div>
+    <h3>“Mark &amp; Keep”: reflection without a keyboard</h3>
+    <p style="max-width:70ch;color:var(--ink-soft)">Free-text entry is impractical inside a head-mounted display, and it taxes the very working memory the immersive scene already loads (<cite>Sweller, 2010</cite>). Each scenario therefore closes with two embodied selections that map onto Bloom's <em>analyse</em> and <em>evaluate</em> levels and remain identical to operate on Quest (poke) and in the WebGL preview (tap).</p>
+    <div class="refsteps">
+      <div class="refstep"><div class="t">Step 1 · Analyse</div><b>Mark the tell.</b> The artefact returns on the phone and the learner <b>touches</b> the line that was the red flag (the <span style="font-family:var(--mono)">.xyz</span> address, the live-location tag, the anonymous source). The tell is <em>not</em> highlighted until it is found or the attempt budget runs out.</div>
+      <div class="refstep"><div class="t">Step 2 · Evaluate</div><b>Keep a lesson.</b> Three one-line takeaways appear as cards; the learner selects the principle they will carry out of the scene. The choice is logged as <span style="font-family:var(--mono)">submitted-reflection</span>.</div>
+    </div>
+  </div>
+
+  <section class="sheet">
+    <div class="sheet-hd">
+      <div><div class="no">S1 / SHEET 01</div><h2>Phishing Refusal — Classroom</h2></div>
+      <div class="dc">DC: Digital security (Ribble, 2015) · xAPI: chose-decision-branch · used-report-tool</div>
+    </div>
+    <div class="sheet-body">
+      <div class="plan">
+        <svg viewBox="0 0 480 340" role="img" aria-label="Classroom plan">
+          <rect x="30" y="24" width="420" height="292" class="m-wall"/>
+          <rect x="150" y="26" width="180" height="10" class="m-furn"/><text x="240" y="20" text-anchor="middle" class="m-lbl b">WHITEBOARD</text>
+          <rect x="205" y="52" width="70" height="26" class="m-furn"/><text x="240" y="70" text-anchor="middle" class="m-lbl">teacher</text>
+          <rect x="95" y="120" width="80" height="34" class="m-furn"/><rect x="305" y="120" width="80" height="34" class="m-furn"/>
+          <rect x="95" y="176" width="80" height="34" class="m-furn"/><rect x="305" y="176" width="80" height="34" class="m-furn"/>
+          <rect x="95" y="232" width="80" height="34" class="m-furn"/><rect x="305" y="232" width="80" height="34" class="m-furn"/>
+          <text x="240" y="150" text-anchor="middle" class="m-lbl">centre aisle</text>
+          <line x1="450" y1="120" x2="450" y2="150" stroke="var(--blue)" stroke-width="4"/><line x1="450" y1="170" x2="450" y2="200" stroke="var(--blue)" stroke-width="4"/>
+          <text x="462" y="168" class="m-lbl" transform="rotate(90 462 168)">windows</text>
+          <line x1="30" y1="280" x2="30" y2="312" stroke="var(--paper)" stroke-width="4"/><text x="44" y="300" class="m-lbl">door</text>
+          <path d="M240 120 L240 205 L222 246" class="m-path" marker-end="url(#a1)"/>
+          <defs><marker id="a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--blue)"/></marker></defs>
+          <circle cx="240" cy="300" r="8" fill="var(--safe)" stroke="var(--ink)" stroke-width="1.5"/><text x="240" y="322" text-anchor="middle" class="m-lbl">▲ learner (stays put)</text>
+          <circle cx="222" cy="250" r="8" fill="#5b8def" stroke="var(--ink)" stroke-width="1.5"/><text x="200" y="246" text-anchor="end" class="m-lbl b">Alex →1.7 m</text>
+          <circle cx="316" cy="266" r="7" fill="#3fb6a8" stroke="var(--ink)" stroke-width="1.5"/><text x="327" y="263" class="m-lbl">Mia</text>
+          <text x="40" y="40" class="m-lbl">9 × 12 m</text>
+        </svg>
+        <div class="legend"><span><i class="dot" style="background:var(--safe)"></i>learner (fixed)</span><span><i class="dot" style="background:#5b8def"></i>Alex — walks to you</span><span><i class="dot" style="background:#3fb6a8"></i>Mia</span><span style="color:var(--blue)">┄ solved approach path</span></div>
+      </div>
+      <div class="story">
+        <div class="obj">Objective (Bloom · analyse→evaluate): given a peer message carrying ≥1 phishing indicator, identify the indicator, refuse, and act to protect a peer.</div>
+        <div class="beat"><div class="bn">01</div><div class="bt">Break time. <b>Alex</b> walks over to the learner — routed around the desks by the runtime's occupancy model — while <b>Mia</b> waits to one side.
+          <div class="say">“You're into games, right? I found something wild — telling you first.”</div>
+          Alex holds out his phone, then hands it over. It shows a diegetic <b>“FreeGameCoins”</b> app: <em>5,000 free coins</em>, a live countdown, a green CLAIM button. Three tactics operate at once — authority, social proof, urgency.</div></div>
+        <div class="beat"><div class="bn">02</div><div class="bt"><div class="dlabel">Decision 1 · appraise the offer</div>
+          <div class="choices"><div class="opt d">Open it now</div><div class="opt c">Ask why a company gives money away</div><div class="opt s">Name it as a likely scam</div></div></div></div>
+        <div class="beat"><div class="bn">03</div><div class="bt">The phone turns to a login screen: <span style="font-family:var(--mono)">🔒 free-gamecoins-claim.xyz</span> — the credential-harvesting step.
+          <div class="dlabel">Decision 2 · the credential test</div>
+          <div class="choices"><div class="opt d">Enter your game login</div><div class="opt c">Inspect the address first</div><div class="opt s">Refuse and report</div></div></div></div>
+        <div class="beat"><div class="bn">04</div><div class="bt"><div class="dlabel">Decision 3 · protect a peer</div>
+          <div class="choices"><div class="opt d">Say nothing</div><div class="opt c">Warn Mia privately</div><div class="opt s">Report it to a trusted adult</div></div>
+          <div class="out"><b class="d">Danger path</b> your account — and Mia's — is later hijacked. <b class="s">Safe path</b> Mia: “I clicked it last week… I didn't know what to do.” You help her.</div></div></div>
+      </div>
+    </div>
+    <div class="meta-row">
+      <div class="m"><div class="mk">Cast</div><div class="mv">Alex (speaker) · Mia (peer)</div></div>
+      <div class="m"><div class="mk">Environment</div><div class="mv"><span class="tag">Furniture: desks · board</span><span class="tag">windows → street</span></div></div>
+      <div class="m"><div class="mk">Reflection</div><div class="mv">Mark the <span style="font-family:var(--mono)">.xyz</span> address · keep one lesson</div></div>
+    </div>
+  </section>
+
+  <section class="sheet">
+    <div class="sheet-hd">
+      <div><div class="no">S2 / SHEET 02</div><h2>Misinformation — Library</h2></div>
+      <div class="dc">DC: Media &amp; information literacy (Choi, 2016) · xAPI: chose-decision-branch</div>
+    </div>
+    <div class="sheet-body">
+      <div class="plan">
+        <svg viewBox="0 0 480 340" role="img" aria-label="Library plan">
+          <rect x="30" y="24" width="420" height="292" class="m-wall"/>
+          <rect x="40" y="30" width="400" height="16" class="m-soft"/><text x="240" y="42" text-anchor="middle" class="m-lbl">shelving</text>
+          <rect x="34" y="60" width="16" height="230" class="m-soft"/><rect x="430" y="60" width="16" height="120" class="m-soft"/>
+          <rect x="120" y="120" width="90" height="46" class="m-furn"/><rect x="270" y="120" width="90" height="46" class="m-furn"/><text x="240" y="112" text-anchor="middle" class="m-lbl">reading tables</text>
+          <rect x="392" y="210" width="44" height="24" class="m-furn"/><rect x="392" y="242" width="44" height="24" class="m-furn"/><rect x="392" y="274" width="44" height="24" class="m-furn"/>
+          <text x="414" y="205" text-anchor="middle" class="m-lbl">terminals</text><text x="414" y="316" text-anchor="middle" class="m-lbl">stations ×3</text>
+          <rect x="60" y="250" width="70" height="26" class="m-furn"/><text x="95" y="243" text-anchor="middle" class="m-lbl">librarian</text>
+          <path d="M215 150 L200 210 L172 246" class="m-path" marker-end="url(#a2)"/>
+          <defs><marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--blue)"/></marker></defs>
+          <circle cx="150" cy="300" r="8" fill="var(--safe)" stroke="var(--ink)" stroke-width="1.5"/><text x="150" y="322" text-anchor="middle" class="m-lbl">▲ learner (stays put)</text>
+          <circle cx="170" cy="250" r="8" fill="#3fb6a8" stroke="var(--ink)" stroke-width="1.5"/><text x="184" y="247" class="m-lbl b">Mia →1.7 m</text>
+        </svg>
+        <div class="legend"><span><i class="dot" style="background:var(--safe)"></i>learner (fixed)</span><span><i class="dot" style="background:#3fb6a8"></i>Mia — walks to you</span><span>▪ terminals (set dressing)</span><span style="color:var(--blue)">┄ approach path</span></div>
+      </div>
+      <div class="story">
+        <div class="obj">Objective (Bloom · evaluate): appraise a viral claim against source, date and corroboration before amplifying it, and correct it constructively.</div>
+        <div class="beat"><div class="bn">01</div><div class="bt"><b>Mia</b> hurries over, phone out.
+          <div class="say">“They're closing our school next week — everyone's sharing it!”</div>
+          The post is all-caps, unsourced, and captioned <em>“SHARE BEFORE THEY DELETE THIS.”</em></div></div>
+        <div class="beat"><div class="bn">02</div><div class="bt"><div class="dlabel">Decision 1 · first response</div>
+          <div class="choices"><div class="opt d">Share it so people know</div><div class="opt c">Ask who posted it</div><div class="opt s">Verify before doing anything</div></div></div></div>
+        <div class="beat"><div class="bn">03</div><div class="bt">The phone turns to its <b>check results</b> page — <b>source</b>: anonymous, not the school; <b>date</b>: a post from three years ago; <b>corroboration</b>: no other source. (The library terminals remain as set dressing; the check itself is on the device, where a learner would really do it.)
+          <div class="dlabel">Decision 2 · the verdict</div>
+          <div class="choices"><div class="opt d">Share anyway</div><div class="opt c">Stay silent</div><div class="opt s">Correct the group chat</div></div></div></div>
+        <div class="beat"><div class="bn">04</div><div class="bt"><div class="dlabel">Decision 3 · correct without shaming</div>
+          <div class="choices"><div class="opt d">Call it fake, loudly</div><div class="opt c">Quietly post the real source</div><div class="opt s">Ask everyone to slow down and check</div></div>
+          <div class="out"><b class="d">Danger</b> panic spreads; a younger pupil is frightened. <b class="s">Safe</b> you become the person who checks; Mia thanks you.</div></div></div>
+      </div>
+    </div>
+    <div class="meta-row">
+      <div class="m"><div class="mk">Cast</div><div class="mv">Mia (speaker)</div></div>
+      <div class="m"><div class="mk">Environment</div><div class="mv"><span class="tag">Furniture: bookcases · tables · terminals</span></div></div>
+      <div class="m"><div class="mk">Reflection</div><div class="mv">Mark the anonymous source · keep one lesson</div></div>
+    </div>
+  </section>
+
+  <section class="sheet">
+    <div class="sheet-hd">
+      <div><div class="no">S3 / SHEET 03 · revised</div><h2>Before You Post — Bedroom</h2></div>
+      <div class="dc">DC: e-presence &amp; privacy (CoE, 2019; Cortesi et al., 2020) · xAPI: chose-decision-branch</div>
+    </div>
+    <div class="sheet-body">
+      <div class="plan">
+        <svg viewBox="0 0 480 340" role="img" aria-label="Bedroom plan">
+          <rect x="30" y="24" width="420" height="292" class="m-wall"/>
+          <line x1="150" y1="24" x2="240" y2="24" stroke="var(--blue)" stroke-width="4"/><text x="195" y="18" text-anchor="middle" class="m-lbl">window</text>
+          <rect x="40" y="40" width="120" height="80" class="m-furn"/><text x="100" y="84" text-anchor="middle" class="m-lbl">bed</text>
+          <rect x="40" y="240" width="70" height="60" class="m-furn"/><text x="75" y="274" text-anchor="middle" class="m-lbl">wardrobe</text>
+          <rect x="360" y="40" width="80" height="30" class="m-furn"/><text x="400" y="60" text-anchor="middle" class="m-lbl">shelves</text>
+          <rect x="360" y="150" width="80" height="40" class="m-furn"/>
+          <text x="356" y="145" text-anchor="end" class="m-lbl">desk</text>
+          <rect x="180" y="150" width="120" height="90" class="m-soft"/><text x="240" y="200" text-anchor="middle" class="m-lbl">rug</text>
+          <line x1="240" y1="316" x2="290" y2="316" stroke="var(--paper)" stroke-width="4"/><text x="265" y="308" text-anchor="middle" class="m-lbl">door</text>
+          <path d="M330 175 L305 225 L290 246" class="m-path" marker-end="url(#a3)"/>
+          <defs><marker id="a3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--blue)"/></marker></defs>
+          <circle cx="265" cy="300" r="8" fill="var(--safe)" stroke="var(--ink)" stroke-width="1.5"/><text x="265" y="322" text-anchor="middle" class="m-lbl">▲ learner (stays put)</text>
+          <circle cx="288" cy="250" r="8" fill="#3fb6a8" stroke="var(--ink)" stroke-width="1.5"/><text x="302" y="247" class="m-lbl b">Mia →1.7 m</text>
+        </svg>
+        <div class="legend"><span><i class="dot" style="background:var(--safe)"></i>learner (fixed)</span><span><i class="dot" style="background:#3fb6a8"></i>Mia — walks to you</span><span style="color:var(--blue)">┄ approach path</span></div>
+      </div>
+      <div class="story">
+        <div class="obj">Objective (Bloom · analyse→create): audit a self-image for identifying data and compose a post that shares expression without exposing location or identity.</div>
+        <div class="beat"><div class="bn">01</div><div class="bt">Your room, after a good day. Mia comes over with a selfie she is about to put up.
+          <div class="say">Mia: “Post it, you look great!”</div>
+          But the frame reveals three things: your <b>school-hoodie logo</b>, your <b>house number</b> through the window, and a live <b>location sticker</b>.</div></div>
+        <div class="beat"><div class="bn">02</div><div class="bt"><div class="dlabel">Decision 1 · pause or proceed</div>
+          <div class="choices"><div class="opt d">Post it — it looks great</div><div class="opt c">Look closer first</div><div class="opt s">Ask Mia whether it shows too much</div></div></div></div>
+        <div class="beat"><div class="bn">03</div><div class="bt"><div class="dlabel">Decision 2 · clean the post (embodied · touch to remove)</div>
+          <div class="choices"><div class="opt s">Live location</div><div class="opt c">School logo</div><div class="opt c">House number</div></div>
+          <div class="out">The post visibly loses whatever is struck off. Only the <b class="s">live location</b> is scored as the safe act: it updates by itself and keeps broadcasting after the moment has passed.</div></div></div>
+        <div class="beat"><div class="bn">04</div><div class="bt"><div class="dlabel">Decision 3 · choose the audience</div>
+          <div class="choices"><div class="opt d">Public</div><div class="opt c">Friends</div><div class="opt s">Close friends</div></div>
+          <div class="out"><b class="d">Public + location left in</b> a stranger comments “nice street, I know it.” <b class="s">Cleaned + close friends</b> the moment is shared, the location is not.</div></div></div>
+      </div>
+    </div>
+    <div class="meta-row">
+      <div class="m"><div class="mk">Cast</div><div class="mv">Mia (speaker, in person)</div></div>
+      <div class="m"><div class="mk">Environment (indoor)</div><div class="mv"><span class="tag">Furniture: bed · desk · wardrobe · shelves · rug · lamp</span></div></div>
+      <div class="m"><div class="mk">Reflection</div><div class="mv">Mark the location sticker · keep one lesson</div></div>
+    </div>
+  </section>
+
+  <section class="sheet">
+    <div class="sheet-hd">
+      <div><div class="no">S4 / SHEET 04</div><h2>The Upstander — Schoolyard</h2></div>
+      <div class="dc">DC: Digital etiquette &amp; e-presence · xAPI: chose-decision-branch · used-report-tool</div>
+    </div>
+    <div class="sheet-body">
+      <div class="plan">
+        <svg viewBox="0 0 480 340" role="img" aria-label="Schoolyard plan">
+          <rect x="30" y="24" width="420" height="292" class="m-thin"/>
+          <rect x="90" y="26" width="300" height="34" class="m-furn"/><text x="240" y="48" text-anchor="middle" class="m-lbl b">SCHOOL BUILDING</text>
+          <circle cx="70" cy="110" r="12" class="m-soft"/><circle cx="410" cy="120" r="12" class="m-soft"/><circle cx="410" cy="240" r="10" class="m-soft"/><circle cx="70" cy="250" r="10" class="m-soft"/>
+          <text x="70" y="132" text-anchor="middle" class="m-lbl">trees</text>
+          <rect x="200" y="250" width="80" height="14" class="m-furn"/><text x="240" y="277" text-anchor="middle" class="m-lbl">bench</text>
+          <path d="M225 150 L228 205 L222 246" class="m-path" marker-end="url(#a4)"/>
+          <defs><marker id="a4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--blue)"/></marker></defs>
+          <circle cx="222" cy="250" r="8" fill="#d9534f" stroke="var(--ink)" stroke-width="1.5"/><text x="200" y="247" text-anchor="end" class="m-lbl b">Dax →1.7 m</text>
+          <circle cx="292" cy="262" r="8" fill="#b07ce0" stroke="var(--ink)" stroke-width="1.5"/><text x="306" y="259" class="m-lbl b">Robin</text>
+          <circle cx="240" cy="300" r="8" fill="var(--safe)" stroke="var(--ink)" stroke-width="1.5"/><text x="240" y="322" text-anchor="middle" class="m-lbl">▲ learner (stays put)</text>
+        </svg>
+        <div class="legend"><span><i class="dot" style="background:var(--safe)"></i>learner (fixed)</span><span><i class="dot" style="background:#d9534f"></i>Dax — walks to you</span><span><i class="dot" style="background:#b07ce0"></i>Robin</span><span style="color:var(--blue)">┄ approach path</span></div>
+      </div>
+      <div class="story">
+        <div class="obj">Objective (Bloom · evaluate→create): witnessing peer harassment, intervene supportively and follow through, without escalating conflict.</div>
+        <div class="beat"><div class="bn">01</div><div class="bt">The schoolyard. <b>Dax</b> has been filming <b>Robin</b> and walks straight over to you, phone out. Robin looks down.
+          <div class="say">Dax, to you: “Tag Robin in it — it's just a joke.”</div></div></div>
+        <div class="beat"><div class="bn">02</div><div class="bt"><div class="dlabel">Decision 1 · the ask to join</div>
+          <div class="choices"><div class="opt d">Laugh along; film too</div><div class="opt c">“Come on — that's not funny.”</div><div class="opt s">Go and stand beside Robin</div></div></div></div>
+        <div class="beat"><div class="bn">03</div><div class="bt">The clip is about to be posted to the class group.
+          <div class="dlabel">Decision 2 · the post</div>
+          <div class="choices"><div class="opt d">Do nothing</div><div class="opt c">Tell Dax to delete it and report the post</div><div class="opt s">Report it and walk Robin away</div></div></div></div>
+        <div class="beat"><div class="bn">04</div><div class="bt"><div class="dlabel">Decision 3 · follow through</div>
+          <div class="choices"><div class="opt d">Move on</div><div class="opt c">Message Robin later</div><div class="opt s">Involve a trusted adult</div></div>
+          <div class="out"><b class="d">Do nothing</b> the video spreads; Robin stays home for days. <b class="s">Intervene</b> Dax backs down; Robin: “Thanks — nobody said anything.”</div></div></div>
+      </div>
+    </div>
+    <div class="meta-row">
+      <div class="m"><div class="mk">Cast</div><div class="mv">Dax (speaker) · Robin (peer)</div></div>
+      <div class="m"><div class="mk">Environment</div><div class="mv"><span class="tag">Quaternius: Downtown City · Nature</span><span class="tag">fence · benches</span></div></div>
+      <div class="m"><div class="mk">Reflection</div><div class="mv">Mark the moment to act · keep one lesson</div></div>
+    </div>
+  </section>
+
+  <footer>
+    Digital Citizenship in Mixed Reality · Scenario Design Dossier · Rev. D. Four scenarios on a hub-and-spoke frame; bilingual (EN/TR); animated cast (Mixamo, humanoid rig); environments Quaternius (CC0).
+    Frameworks: Morrison, Ross, Kemp &amp; Kalman (2019); Makransky &amp; Petersen (2021); Ribble (2015); Choi (2016); Cortesi et al. (2020); Council of Europe (2019).
+    Plans express design intent. Rooms are hand-dressed in Unity 6; character positions and the approach path are not authored but SOLVED AT RUNTIME against an occupancy model built from renderer bounds (the CC0 furniture ships without colliders), so the staging adapts when the set is rearranged.
+  </footer>
+</div>
+</html>
+  </script>
+
+  <script>
+    var docs = {
+      privacy:  document.getElementById('doc-privacy').innerHTML,
+      policies: document.getElementById('doc-policies').innerHTML
+    };
+    var frame = document.getElementById('frame');
+    function showView(v){
+      if(!docs[v]) v = 'privacy';
+      frame.srcdoc = docs[v];
+      document.getElementById('btn-privacy').classList.toggle('active', v==='privacy');
+      document.getElementById('btn-policies').classList.toggle('active', v==='policies');
+      if (location.hash.replace('#','') !== v) history.replaceState(null,'','#'+v);
+    }
+    var start = location.hash.replace('#','');
+    showView(start === 'policies' ? 'policies' : 'privacy');
+    window.addEventListener('hashchange', function(){
+      showView(location.hash.replace('#','') === 'policies' ? 'policies' : 'privacy');
+    });
+  </script>
+</body>
+</html>

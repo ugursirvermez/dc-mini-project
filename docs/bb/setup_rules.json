@@ -1,0 +1,291 @@
+{
+ "source": "com.meta.xr.sdk.core@201.0.0 · OVRProjectSetup",
+ "rules": {
+  "Required": [
+   {
+    "group": "-",
+    "platform": "Any",
+    "message": "Black System Splash Screen background is prohibited for MR apps"
+   },
+   {
+    "group": "-",
+    "platform": "Any",
+    "message": "DepthAPI requires Stereo Rendering Mode to be set to Multiview."
+   },
+   {
+    "group": "-",
+    "platform": "Any",
+    "message": "DepthAPI requires Vulkan to be set as the Default Graphics API."
+   },
+   {
+    "group": "-",
+    "platform": "Any",
+    "message": "DepthAPI requires render mode to be set to Single Instanced (Multiview)."
+   },
+   {
+    "group": "-",
+    "platform": "Standalone",
+    "message": "Manual selection of Graphic API, favoring Direct3D11"
+   },
+   {
+    "group": "-",
+    "platform": "Any",
+    "message": "When enabling the Passthrough capability in your project it's required to use ARM64 as"
+   },
+   {
+    "group": "-",
+    "platform": "Any",
+    "message": "When using Passthrough in your project it's required to enable its capability"
+   },
+   {
+    "group": "-",
+    "platform": "Any",
+    "message": "When using Scene in your project it's required to enable its capability in the project config"
+   },
+   {
+    "group": "Compatibility",
+    "platform": "Android",
+    "message": "Always specify single \"GameActivity\" application entry on Unity 2023.2+"
+   },
+   {
+    "group": "Compatibility",
+    "platform": "Android",
+    "message": "Apps with Android TV Compatibility enabled are not accepted by the Oculus Store"
+   },
+   {
+    "group": "Compatibility",
+    "platform": "Any",
+    "message": "DepthAPI requires the Passthrough feature to be enabled"
+   },
+   {
+    "group": "Compatibility",
+    "platform": "Any",
+    "message": "There can only be one active audio listener in this scene"
+   },
+   {
+    "group": "Compatibility",
+    "platform": "Any",
+    "message": "There can only be one active main camera in this scene"
+   },
+   {
+    "group": "Compatibility",
+    "platform": "Android",
+    "message": "Use ARM64 as target architecture"
+   },
+   {
+    "group": "Features",
+    "platform": "Any",
+    "message": "DepthAPI requires Scene feature to be set to required"
+   },
+   {
+    "group": "Features",
+    "platform": "Any",
+    "message": "Room Mesh is only available to Quest 3 devices"
+   },
+   {
+    "group": "Features",
+    "platform": "Any",
+    "message": "The AI Agent component is missing its provider profile"
+   },
+   {
+    "group": "Features",
+    "platform": "Any",
+    "message": "The Provider is missing required fields"
+   },
+   {
+    "group": "Features",
+    "platform": "Any",
+    "message": "Using Voice SDK features in Android required internet access permission."
+   },
+   {
+    "group": "Features",
+    "platform": "Any",
+    "message": "When using Fusion in your project it's required to add the blocks assembly to Fusion AssembliesToWeave"
+   },
+   {
+    "group": "Features",
+    "platform": "Any",
+    "message": "When using Local Matchmaking in your project it's required to enable the Colocation Session capability in the project config"
+   },
+   {
+    "group": "Features",
+    "platform": "Any",
+    "message": "When using Room Mesh in your project it's required to enable its capability in the project config"
+   },
+   {
+    "group": "Features",
+    "platform": "Any",
+    "message": "When using Shared Spatial Anchor in your project it's required to enable its capability in the project config"
+   },
+   {
+    "group": "Features",
+    "platform": "Any",
+    "message": "When using Spatial Anchor in your project it's required to enable its capability in the project config"
+   },
+   {
+    "group": "Packages",
+    "platform": "Android",
+    "message": "Oculus must be added to the XR Plugin Win/Mac/Linux active loaders for XR Simulator to work"
+   },
+   {
+    "group": "Packages",
+    "platform": "Any",
+    "message": "Oculus must be added to the XR Plugin active loaders"
+   },
+   {
+    "group": "Packages",
+    "platform": "Any",
+    "message": "OpenXR must be added to the XR Plugin active loaders"
+   }
+  ],
+  "Recommended": [
+   {
+    "group": "-",
+    "platform": "Any",
+    "message": "Complete a Data Use Checkup to meet DUC policy requirements. Please ignore if you are not using any Platform SDK APIs."
+   },
+   {
+    "group": "-",
+    "platform": "Any",
+    "message": "Enable Anisotropic Filtering on a per-texture basis"
+   },
+   {
+    "group": "-",
+    "platform": "Any",
+    "message": "Enable Legacy Graphics Jobs. This can help performance if your application is main thread bound."
+   },
+   {
+    "group": "-",
+    "platform": "Any",
+    "message": "Enable Multithreaded Rendering"
+   },
+   {
+    "group": "-",
+    "platform": "Any",
+    "message": "For MR apps it's recommended to disable Show Splash Screen"
+   },
+   {
+    "group": "-",
+    "platform": "Any",
+    "message": "For MR apps it's recommended to disable Virtual Reality Splash Screen"
+   },
+   {
+    "group": "-",
+    "platform": "Android",
+    "message": "Manual selection of Graphic API, favoring Vulkan (or OpenGLES3)"
+   },
+   {
+    "group": "-",
+    "platform": "Any",
+    "message": "Set Texture Quality to Full Res"
+   },
+   {
+    "group": "-",
+    "platform": "Any",
+    "message": "Set up the application ID and the package name. Please ignore if you are not using any Platform SDK APIs."
+   },
+   {
+    "group": "-",
+    "platform": "Any",
+    "message": "Setting the Intermediate Texture Mode to \"Always\" might have a performance impact, it is recommended to use \"Auto\""
+   },
+   {
+    "group": "-",
+    "platform": "Any",
+    "message": "The app uses anchors but the Link installed on the machine does not have spatial data enabled. Enable it in Settings > Beta > Spatial Data over Meta Quest Link."
+   },
+   {
+    "group": "-",
+    "platform": "Any",
+    "message": "Use 32Bit Display Buffer"
+   },
+   {
+    "group": "-",
+    "platform": "Any",
+    "message": "Use Forward Rendering Path"
+   },
+   {
+    "group": "-",
+    "platform": "Any",
+    "message": "Use Stereo Rendering Instancing"
+   },
+   {
+    "group": "-",
+    "platform": "Android",
+    "message": "Using the camera stack may significantly impact performance. It is not recommended to use the camera stack feature."
+   },
+   {
+    "group": "-",
+    "platform": "Any",
+    "message": "Your project has eye tracking enabled, make sure you enable it on your Quest Pro headest."
+   },
+   {
+    "group": "-",
+    "platform": "Any",
+    "message": "Your project has face tracking enabled, make sure you enable it on your Quest Pro headest."
+   },
+   {
+    "group": "Compatibility",
+    "platform": "Android",
+    "message": "Install Location should be set to \"Automatic\""
+   },
+   {
+    "group": "Features",
+    "platform": "Any",
+    "message": "The 'com.unity.ai.inference' package is installed but uses the old Sentis namespace."
+   },
+   {
+    "group": "Rendering",
+    "platform": "Standalone",
+    "message": "Enable Dash Support"
+   },
+   {
+    "group": "Rendering",
+    "platform": "Any",
+    "message": "Fixed Foveated Rendering is recommended"
+   },
+   {
+    "group": "Rendering",
+    "platform": "Android",
+    "message": "Subsampled Layout should be enabled (in Oculus Settings) to improve GPU performance when foveation is enabled."
+   },
+   {
+    "group": "Rendering",
+    "platform": "Android",
+    "message": "Use Low Overhead Mode"
+   },
+   {
+    "group": "Rendering",
+    "platform": "Any",
+    "message": "Use Stereo Rendering Instancing in Oculus Settings"
+   }
+  ],
+  "Optional": [
+   {
+    "group": "-",
+    "platform": "Android",
+    "message": "Consider using GPU Skinning if your application is CPU bound"
+   },
+   {
+    "group": "-",
+    "platform": "Any",
+    "message": "Disable Realtime Global Illumination"
+   },
+   {
+    "group": "-",
+    "platform": "Any",
+    "message": "Use Non-Directional lightmaps"
+   },
+   {
+    "group": "Compatibility",
+    "platform": "Any",
+    "message": "DepthAPI requires at least Unity 2022.3.0f"
+   },
+   {
+    "group": "Compatibility",
+    "platform": "Android",
+    "message": "Your current settings do not match the Android Manifest file"
+   }
+  ]
+ }
+}

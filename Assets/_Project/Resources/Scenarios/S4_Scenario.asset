@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e7ac9bb78166a645a4a0c6a4fa613d6, type: 3}
+  m_Name: S4_Scenario
+  m_EditorClassIdentifier: Assembly-CSharp::DC.Data.ScenarioSO
+  id: S4
+  sceneName: S4_Upstander_Schoolyard
+  rootObjectName: SceneRoot
+  dcSubDimensionKey: cyberbullying-upstanding
+  bloomTarget: analyse-evaluate
+  problemStatement: 
+  objective: 
+  cast:
+  - {fileID: 11400000, guid: c04a2f97ef4507b4d9db1eceb5a5df46, type: 2}
+  - {fileID: 11400000, guid: 5104810f77b0bdc4a917ff56e8d63e71, type: 2}
+  environmentPrefabPath: 
+  decisions:
+  - {fileID: 11400000, guid: 410e52ca1622c284d8a971462c8b0cb4, type: 2}
+  - {fileID: 11400000, guid: de0b75d75eb822a448e4725451c54980, type: 2}
+  - {fileID: 11400000, guid: 39c0ddc09b31e294990a0b1f6c3ae229, type: 2}
+  reflection: {fileID: 11400000, guid: 1a93ac1e51b5fc54cb123a747c1c6bb7, type: 2}
+  xapiExtension: {fileID: 11400000, guid: b8e7863ef783ed64dade11c022e6c707, type: 2}
+  scenarioVersion: r1

@@ -1,0 +1,76 @@
+# The site is now BUILT LOCALLY and committed: DC → ⚙ Publish WebGL to docs/ writes the player
+# into docs/play, and GitHub Pages serves main:/docs directly. That needs no Unity licence
+# secrets and no CI minutes, so the old build-in-CI job is gone.
+#
+# This workflow only guards what a local build can silently get wrong: shipping an incomplete
+# site. Pages itself is configured in
+#   Settings → Pages → Source: "Deploy from a branch" → main → /docs
+name: Check published site
+
+on:
+  push:
+    branches: [main]
+    paths: ["docs/**", ".github/workflows/webgl-and-pages.yml"]
+  pull_request:
+    paths: ["docs/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify docs/ is a complete site
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Pages entry points exist
+        run: |
+          set -e
+          for f in docs/index.html docs/policies.html; do
+            [ -f "$f" ] || { echo "::error::$f is missing"; exit 1; }
+          done
+          echo "landing + policies present"
+
+      - name: Jekyll would not eat the Unity build
+        run: |
+          # Pages runs Jekyll by default and silently drops _-prefixed paths — which is exactly
+          # what Unity emits. .nojekyll is the only thing standing between us and a blank page.
+          [ -f docs/.nojekyll ] || { echo "::error::docs/.nojekyll is missing"; exit 1; }
+          echo ".nojekyll present"
+
+      - name: WebGL player is actually committed
+        run: |
+          if [ ! -d docs/play/Build ]; then
+            echo "::error::docs/play/Build is missing — the WebGL build was never committed."
+            echo "Run DC → ⚙ Publish WebGL to docs/ in Unity, then commit docs/."
+            exit 1
+          fi
+          # A .gitignore rule silently swallowing the build is the failure mode this repo has
+          # actually hit before, so check the real artefacts rather than just the folder.
+          # decompressionFallback is on (GitHub Pages cannot negotiate content-encoding), which
+          # is why Unity names the compressed payload .unityweb rather than .gz.
+          for ext in loader.js framework.js.unityweb wasm.unityweb data.unityweb; do
+            ls docs/play/Build/*.$ext >/dev/null 2>&1 || { echo "::error::no *.$ext in docs/play/Build"; exit 1; }
+          done
+          echo "player committed: $(du -sh docs/play | cut -f1)"
+
+      - name: The page's template macros were substituted
+        run: |
+          # Unity silently leaves unknown macros as literal text, and the page then 404s on a file
+          # called %UNITY_WEBGL_LOADER_URL%. Unity 6 templates use {{{ LOADER_FILENAME }}}.
+          if grep -q "%UNITY_" docs/play/index.html || grep -q "{{{" docs/play/index.html; then
+            echo "::error::docs/play/index.html still contains unsubstituted template macros:"
+            grep -o "%UNITY_[A-Z_]*%\|{{{[^}]*}}}" docs/play/index.html | sort -u
+            exit 1
+          fi
+          echo "template macros substituted"
+
+      - name: No file exceeds GitHub's 100 MB hard limit
+        run: |
+          big=$(find docs -type f -size +100M)
+          [ -z "$big" ] || { echo "::error::over the 100 MB file limit:"; echo "$big"; exit 1; }
+          echo "largest: $(find docs -type f -printf '%s %p\n' | sort -rn | head -1)"

@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc45652a7f6028c42896a2684211ed57, type: 3}
+  m_Name: CastMember_Alex
+  m_EditorClassIdentifier: Assembly-CSharp::DC.Data.CastMemberSO
+  characterId: alex
+  displayName: Alex
+  characterPrefab: {fileID: 919132149155446097, guid: bef16d4a54ab3484eb878129c0a0e474, type: 3}
+  metaAvatarFallbackPrefab: {fileID: 0}
+  animatorOverride: {fileID: 9100000, guid: 86231ded210e846449a9c4b628547e5d, type: 2}
+  outfitTint: {r: 1, g: 1, b: 1, a: 1}

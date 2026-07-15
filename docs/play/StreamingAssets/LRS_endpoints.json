@@ -1,0 +1,10 @@
+{
+  "primary": {
+    "url": "http://localhost:8080/data/xAPI/statements",
+    "auth": "Basic ${BASIC_AUTH_BASE64}"
+  },
+  "fallback": {
+    "url": null
+  },
+  "_notes": "Overwrite `url` and `auth` with your LRS coordinates. See Docs/05_XAPI_CONTRACT.md §Learning Record Store."
+}

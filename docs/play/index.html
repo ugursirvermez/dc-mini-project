@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=yes">
+<title>dc-mini-project — browser test</title>
+<style>
+  /* Same blueprint tokens as the rest of the site (docs/index.html, docs/policies.html). */
+  :root{
+    --paper:#e7ecf2; --paper-2:#dbe2ea; --ink:#14263b; --ink-soft:#3d5169; --muted:#6b7d92;
+    --line:#a9b8c8; --blue:#1f5fbf; --card:#eef2f7;
+    --mono:ui-monospace,"SF Mono","Cascadia Code","Consolas",monospace;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#0c1826; --paper-2:#12253a; --ink:#dce8f4; --ink-soft:#a7bbd0; --muted:#7690ab;
+      --line:#2c4a68; --blue:#5b9bf0; --card:#10202f;
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans);display:flex;flex-direction:column}
+  a{color:var(--blue)}
+
+  .bar{height:52px;flex:none;display:flex;align-items:center;gap:14px;padding:0 16px;
+       background:var(--card);border-bottom:1.5px solid var(--ink)}
+  .brand{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:.72rem;
+         letter-spacing:.14em;text-transform:uppercase;color:var(--ink);text-decoration:none;white-space:nowrap}
+  .brand:hover{color:var(--blue)}
+  .badge{width:22px;height:27px;background:var(--blue);flex:none;
+    clip-path:polygon(8% 0,92% 0,100% 12%,100% 55%,50% 100%,0 55%,0 12%);
+    display:flex;align-items:center;justify-content:center}
+  .badge b{font-size:9px;color:var(--card);background:var(--ink);width:18px;height:22px;
+    clip-path:polygon(8% 0,92% 0,100% 12%,100% 55%,50% 100%,0 55%,0 12%);
+    display:flex;align-items:center;justify-content:center}
+  .keys{margin-left:auto;display:flex;gap:9px;flex-wrap:wrap;justify-content:flex-end}
+  .key{font-family:var(--mono);font-size:.66rem;color:var(--muted);display:inline-flex;
+       align-items:center;gap:5px;white-space:nowrap}
+  kbd{background:var(--paper-2);border:1px solid var(--line);border-bottom-width:2px;border-radius:3px;
+      padding:1px 6px;font:inherit;font-size:.62rem;font-weight:700;color:var(--ink)}
+
+  #stage{flex:1;position:relative;background:#000;min-height:0}
+  canvas{width:100%;height:100%;display:block;background:var(--paper-2)}
+
+  #veil{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+        justify-content:center;gap:16px;background:var(--paper);text-align:center;padding:24px}
+  #veil.hidden{display:none}
+  .ttl{font-family:var(--mono);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--blue)}
+  .track{width:min(340px,70%);height:5px;background:var(--paper-2);border:1px solid var(--line);overflow:hidden}
+  #fill{height:100%;width:0;background:var(--blue);transition:width .18s}
+  #note{color:var(--ink-soft);font-size:.85rem;max-width:46ch;line-height:1.6}
+  #err{display:none;max-width:62ch;color:var(--ink);font-size:.85rem;line-height:1.7;text-align:left;
+       border:1.5px solid #c0433f;background:var(--card);padding:16px}
+  #err code{font-family:var(--mono);font-size:.9em;background:var(--paper-2);
+            border:1px solid var(--line);padding:1px 5px}
+</style>
+</head>
+<body>
+  <div class="bar">
+    <a class="brand" href="../"><span class="badge"><b>DC</b></span><span>← Digital Citizenship</span></a>
+    <div class="keys">
+      <span class="key"><kbd>F</kbd> raise / lower phone</span>
+      <span class="key"><kbd>Click</kbd> touch screen</span>
+      <span class="key"><kbd>RMB</kbd> look</span>
+      <span class="key"><kbd>WASD</kbd> move</span>
+    </div>
+  </div>
+
+  <div id="stage">
+    <canvas id="unity-canvas" width=960 height=600 tabindex="-1"></canvas>
+    <div id="veil">
+      <div class="ttl">dc-mini-project</div>
+      <div class="track"><div id="fill"></div></div>
+      <div id="note">Loading the build… the first run downloads the whole player.</div>
+      <div id="err"></div>
+    </div>
+  </div>
+
+<script>
+  var canvas = document.querySelector("#unity-canvas");
+  var veil = document.querySelector("#veil");
+  var fill = document.querySelector("#fill");
+  var note = document.querySelector("#note");
+  var err  = document.querySelector("#err");
+
+  function fail(html) {
+    note.style.display = "none";
+    document.querySelector(".track").style.display = "none";
+    err.style.display = "block";
+    err.innerHTML = html;
+  }
+  // Unity calls this for its own non-fatal warnings and fatal errors.
+  function unityShowBanner(msg, type) { if (type === "error") fail(msg); }
+
+  var buildUrl = "Build";
+  var config = {
+    arguments: [],
+    dataUrl: buildUrl + "/play.data.unityweb",
+    frameworkUrl: buildUrl + "/play.framework.js.unityweb",
+    codeUrl: buildUrl + "/play.wasm.unityweb",
+    streamingAssetsUrl: "StreamingAssets",
+    companyName: "DefaultCompany",
+    productName: "dc-mini-project",
+    productVersion: "0.1.0",
+    showBanner: unityShowBanner,
+  };
+
+  // A Unity build cannot load from file:// — the loader is fetched with XHR and the browser
+  // blocks it. Unity's own page just hangs on a dead progress bar; say what is wrong instead.
+  if (location.protocol === "file:") {
+    fail("This page was opened from <b>file://</b>, and a Unity WebGL build cannot load that way — " +
+         "the browser blocks the requests.<br><br>Serve the folder over HTTP:<br><br>" +
+         "<code>cd docs</code><br><code>python -m http.server 8080</code><br><br>" +
+         "then open <code>http://localhost:8080/play/</code>");
+  } else {
+    var s = document.createElement("script");
+    s.src = buildUrl + "/play.loader.js";
+    s.onerror = function () {
+      fail("Could not fetch the Unity loader at <code>" + s.getAttribute("src") + "</code>.<br><br>" +
+           "The build is missing, or this page was copied without its <code>Build/</code> folder.");
+    };
+    s.onload = function () {
+      createUnityInstance(canvas, config, function (p) { fill.style.width = (p * 100) + "%"; })
+        .then(function () {
+          veil.classList.add("hidden");
+          canvas.focus();   // else F goes to the page instead of the game
+        })
+        .catch(function (e) { fail("The build failed to start.<br><br><code>" + e + "</code>"); });
+    };
+    document.body.appendChild(s);
+  }
+
+  canvas.addEventListener("mousedown", function () { canvas.focus(); });
+</script>
+</body>
+</html>

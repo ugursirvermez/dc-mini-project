@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Digital Citizenship in Mixed Reality — four Meta Quest 3 scenarios. Play the browser build, read the design dossier and the privacy policy.">
+<title>Digital Citizenship in Mixed Reality — Project Site</title>
+<style>
+  /* Design tokens are shared verbatim with the dossier sheet (policies.html) so the site
+     reads as one drawing set rather than three unrelated pages. */
+  :root {
+    --paper: #e7ecf2; --paper-2: #dbe2ea; --ink: #14263b; --ink-soft: #3d5169; --muted: #6b7d92;
+    --line: #a9b8c8; --blue: #1f5fbf; --amber: #c07d16; --grid: rgba(31,95,191,.12);
+    --safe: #2f8a5b; --card: #eef2f7;
+    --shadow: 0 1px 0 rgba(20,38,59,.06), 0 8px 30px rgba(20,38,59,.08);
+    --mono: ui-monospace, "SF Mono", "Cascadia Code", "Consolas", monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #0c1826; --paper-2: #12253a; --ink: #dce8f4; --ink-soft: #a7bbd0; --muted: #7690ab;
+      --line: #2c4a68; --blue: #5b9bf0; --amber: #e0a43b; --grid: rgba(91,155,240,.14);
+      --safe: #4fbc86; --card: #10202f;
+      --shadow: 0 1px 0 rgba(0,0,0,.3), 0 10px 34px rgba(0,0,0,.45);
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font-family: var(--sans); line-height: 1.5;
+    background-image: linear-gradient(var(--grid) 1px, transparent 1px),
+                      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 26px 26px;
+  }
+  .wrap { max-width: 1140px; margin: 0 auto; padding: clamp(20px,4vw,56px) clamp(16px,4vw,40px) 80px; }
+  .eyebrow { font-family: var(--mono); font-size: .72rem; letter-spacing: .22em; text-transform: uppercase; color: var(--blue); }
+  h1 { font-size: clamp(1.9rem,4.6vw,3.1rem); line-height: 1.03; letter-spacing: -.02em; margin: .3em 0 .1em; text-wrap: balance; font-weight: 800; }
+  h2 { font-size: 1.05rem; letter-spacing: -.01em; margin: 0; font-weight: 750; }
+  p { margin: 0 0 .7em; }
+  a { color: var(--blue); }
+
+  /* ---- title block: the drawing's header ---- */
+  .titleblock { border: 1.5px solid var(--ink); background: var(--card); box-shadow: var(--shadow); overflow: hidden; }
+  .titleblock .top { padding: clamp(20px,3vw,34px); }
+  .titleblock .strip { display: grid; grid-template-columns: repeat(5,1fr); border-top: 1.5px solid var(--ink); }
+  @media (max-width: 700px) { .titleblock .strip { grid-template-columns: repeat(2,1fr); } }
+  .titleblock .cell { padding: 12px 16px; border-right: 1px solid var(--line); border-top: 1px solid var(--line); }
+  .titleblock .cell:last-child { border-right: none; }
+  .cell .k { font-family: var(--mono); font-size: .62rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  .cell .v { font-family: var(--mono); font-size: .9rem; margin-top: 3px; }
+  .lede { max-width: 66ch; color: var(--ink-soft); font-family: var(--serif); font-size: 1.05rem; }
+  .lede strong { color: var(--ink); font-weight: 700; }
+  .byline { font-family: var(--mono); font-size: .7rem; color: var(--muted); margin-top: 14px; }
+
+  /* ---- the three sheets, as index cards in the set ---- */
+  .sheets { display: grid; grid-template-columns: repeat(auto-fit,minmax(270px,1fr)); gap: 14px; margin-top: 34px; }
+  .sheet {
+    display: block; text-decoration: none; color: inherit;
+    border: 1.5px solid var(--ink); background: var(--card); box-shadow: var(--shadow);
+    padding: 0; overflow: hidden; transition: transform .16s, border-color .16s;
+  }
+  a.sheet:hover { transform: translateY(-3px); border-color: var(--blue); }
+  .sheet .hd { display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+               padding: 11px 16px; border-bottom: 1.5px solid var(--ink); }
+  .sheet .no { font-family: var(--mono); font-size: .72rem; letter-spacing: .1em; color: var(--blue); }
+  .sheet .go { font-family: var(--mono); font-size: .78rem; color: var(--blue); }
+  .sheet .bd { padding: 16px; }
+  .sheet .bd p { color: var(--ink-soft); font-size: .88rem; margin: 6px 0 0; }
+  .sheet.soon { opacity: .58; }
+  .sheet.soon .no, .sheet.soon .go { color: var(--muted); }
+  .kbd { font-family: var(--mono); font-size: .72rem; background: var(--paper-2);
+         border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 3px; padding: 1px 5px; color: var(--ink); }
+
+  /* ---- the flow strip, same component as the dossier ---- */
+  .flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; margin-top: 10px; }
+  .step { border: 1px solid var(--line); background: var(--card); padding: 10px 14px;
+          font-family: var(--mono); font-size: .78rem; flex: 1 1 auto; text-align: center; }
+  .step.hl { border-color: var(--blue); color: var(--blue); border-width: 1.5px; }
+  .arrow { align-self: center; color: var(--muted); font-family: var(--mono); }
+
+  footer { margin-top: 46px; font-family: var(--mono); font-size: .7rem; color: var(--muted);
+           border-top: 1px solid var(--line); padding-top: 16px; line-height: 1.7; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="titleblock">
+    <div class="top">
+      <div class="eyebrow">Project Site · Rev. D</div>
+      <h1>Digital Citizenship in Mixed Reality</h1>
+      <p class="lede">A four-scenario training set for Meta Quest 3. A classmate walks over, holds
+      out their phone, and hands it to you — and from that moment <strong>nothing interactive floats
+      in the room</strong>: every question, option, red flag and lesson lives on the screen in your
+      hand, answered by touching it. Three decisions per scenario, closing in an embodied reflection
+      rather than a text box.</p>
+      <div class="byline">Uğur Sırvermez · Bursa Uludağ University · <a href="mailto:ugursirvermez@hotmail.com">ugursirvermez@hotmail.com</a></div>
+    </div>
+    <div class="strip">
+      <div class="cell"><div class="k">Scenarios</div><div class="v">4 + hub</div></div>
+      <div class="cell"><div class="k">Decisions</div><div class="v">3 each</div></div>
+      <div class="cell"><div class="k">Languages</div><div class="v">EN · TR</div></div>
+      <div class="cell"><div class="k">Telemetry</div><div class="v">xAPI · opt-in</div></div>
+      <div class="cell"><div class="k">Engine</div><div class="v">Unity 6 · URP</div></div>
+    </div>
+  </div>
+
+  <div class="sheets">
+    <a class="sheet" href="play/">
+      <div class="hd"><span class="no">SHEET 01 · TRY IT</span><span class="go">→</span></div>
+      <div class="bd">
+        <h2>Play in the browser</h2>
+        <p>The WebGL build — no headset needed. Click to touch the phone,
+           <span class="kbd">F</span> raises it, <span class="kbd">RMB</span> looks around.</p>
+      </div>
+    </a>
+    <a class="sheet" href="policies.html">
+      <div class="hd"><span class="no">SHEET 02 · DOCUMENTS</span><span class="go">→</span></div>
+      <div class="bd">
+        <h2>Privacy &amp; design dossier</h2>
+        <p>What the app collects (nothing that leaves the device), the consent model, and the
+           four scenario sheets with their plans and decision trees.</p>
+      </div>
+    </a>
+    <a class="sheet" href="building-blocks.html">
+      <div class="hd"><span class="no">SHEET 03 · SIMULATION</span><span class="go">→</span></div>
+      <div class="bd">
+        <h2>Meta XR Building Blocks</h2>
+        <p>Add a Camera Rig, Passthrough and Hand Tracking to a Unity scene and run it — in a
+           simulated editor with a real 3D viewport. No install required.</p>
+      </div>
+    </a>
+  </div>
+
+  <div style="margin-top:34px">
+    <div class="eyebrow">Shared frame — five stations</div>
+    <div class="flow">
+      <div class="step">Onboarding<br><small>language · consent</small></div><span class="arrow">→</span>
+      <div class="step">Identity<br><small>avatar · display name</small></div><span class="arrow">→</span>
+      <div class="step">Quest Hub<br><small>selection · badges</small></div><span class="arrow">→</span>
+      <div class="step hl">Scenario<br><small>S1–S4 · 3 decisions</small></div><span class="arrow">→</span>
+      <div class="step">Reflection<br><small>embodied · badge</small></div>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 Uğur Sırvermez · Bursa Uludağ University · Digital Citizenship in Mixed Reality.
+    Companion to <em>Metaverse Gamifying Learning Environment in Unity with Meta XR Building Blocks for Quest 3</em> (2026).<br>
+    Code: MIT · Docs: CC BY 4.0 · Cast: Mixamo · Environments: Quaternius (CC0) · see CREDITS.md.
+  </footer>
+</div>
+</body>
+</html>
